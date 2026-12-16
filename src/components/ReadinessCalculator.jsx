@@ -130,7 +130,7 @@ export default function ReadinessCalculator({ outdoorTempC = -15 }) {
               <span>{plan.curve[plan.curve.length - 1].tempC}°C @ 24h</span>
             </div>
             <svg viewBox="0 0 280 78" className="spark-svg" aria-hidden="true">
-              <polyline fill="none" stroke="#f59e0b" strokeWidth="2.4" points={curvePts} />
+              <polyline fill="none" stroke="#EE431B" strokeWidth="2.8" points={curvePts} />
             </svg>
           </div>
 

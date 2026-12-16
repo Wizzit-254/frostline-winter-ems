@@ -14,7 +14,7 @@ export default function IsothermRadar({ telemetry }) {
   const dashOffset = arcLen - (arcLen * severityPct) / 100;
 
   const accentColor =
-    wc <= -35 ? '#ef4444' : wc <= -20 ? '#f59e0b' : wc <= -5 ? '#38bdf8' : '#34d399';
+    wc <= -35 ? '#EE431B' : wc <= -20 ? '#C97A00' : wc <= -5 ? '#8333AD' : '#1F754C';
 
   const hourly = telemetry.hourly || [];
   const minT = hourly.length ? Math.min(...hourly.map((h) => h.tempC), -10) : -20;
@@ -51,28 +51,28 @@ export default function IsothermRadar({ telemetry }) {
           <svg viewBox="0 0 160 140" className="isotherm-svg" role="img" aria-label={`Wind chill ${wc} degrees Celsius`}>
             <defs>
               <linearGradient id="frostArc" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#38bdf8" />
-                <stop offset="60%" stopColor="#f59e0b" />
-                <stop offset="100%" stopColor="#ef4444" />
+                <stop offset="0%" stopColor="#1F754C" />
+                <stop offset="50%" stopColor="#8333AD" />
+                <stop offset="100%" stopColor="#EE431B" />
               </linearGradient>
             </defs>
             <g transform="translate(80, 78) rotate(140)">
               <circle
                 r="62"
                 fill="none"
-                stroke="rgba(148, 163, 184, 0.16)"
-                strokeWidth="10"
+                stroke="rgba(30, 21, 34, 0.14)"
+                strokeWidth="11"
                 strokeDasharray={`${arcLen} 400`}
-                strokeLinecap="round"
+                strokeLinecap="butt"
               />
               <circle
                 r="62"
                 fill="none"
                 stroke="url(#frostArc)"
-                strokeWidth="10"
+                strokeWidth="11"
                 strokeDasharray={`${arcLen} 400`}
                 strokeDashoffset={dashOffset}
-                strokeLinecap="round"
+                strokeLinecap="butt"
                 style={{ transition: 'stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1)' }}
               />
             </g>
@@ -134,7 +134,7 @@ export default function IsothermRadar({ telemetry }) {
                 </span>
               </div>
               <svg viewBox="0 0 280 72" className="spark-svg" aria-hidden="true">
-                <polyline fill="none" stroke="#38bdf8" strokeWidth="2.2" points={sparkPoints} />
+                <polyline fill="none" stroke="#8333AD" strokeWidth="2.8" points={sparkPoints} />
               </svg>
               <div className="spark-times">
                 {hourly.filter((_, i) => i % 2 === 0).map((h, i) => (

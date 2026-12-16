@@ -57,17 +57,19 @@ export default function BlizzardCanvas({ windKmh = 25, snowfallCm = 1.2, whiteou
 
         ctx.beginPath();
         if (windKmh >= 35 && !prefersReduced) {
-          // High wind turns flakes into crisp wind-driven streaks
+          // High wind turns flakes into crisp wind-driven print streaks
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p.x - vx * 2.2, p.y - vy * 2.2);
           ctx.strokeStyle = whiteoutMode
-            ? `rgba(255, 255, 255, ${Math.min(0.85, p.alpha + 0.2)})`
-            : `rgba(186, 230, 253, ${p.alpha})`;
-          ctx.lineWidth = p.r * 0.75;
+            ? `rgba(30, 21, 34, ${Math.min(0.45, p.alpha)})`
+            : `rgba(131, 51, 173, ${Math.min(0.28, p.alpha * 0.65)})`;
+          ctx.lineWidth = p.r * 0.85;
           ctx.stroke();
         } else {
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(224, 242, 254, ${p.alpha})`;
+          ctx.fillStyle = whiteoutMode
+            ? `rgba(30, 21, 34, ${Math.min(0.32, p.alpha * 0.6)})`
+            : `rgba(238, 67, 27, ${Math.min(0.22, p.alpha * 0.5)})`;
           ctx.fill();
         }
       }

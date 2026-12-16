@@ -3,10 +3,10 @@ import { CheckCircle2, Download, Flame, MapPin, Plus, ShieldAlert, ZapOff } from
 import { formatIncidentBrief } from '../utils/winterMath.js';
 
 const TYPE_META = {
-  WARMING_CENTER: { label: 'Warming Center', color: '#34d399', icon: Flame },
-  ROAD_ICE: { label: 'Black Ice / Closure', color: '#38bdf8', icon: ShieldAlert },
-  POWER_LINE: { label: 'Power Outage / Wire', color: '#f59e0b', icon: ZapOff },
-  STRANDED: { label: 'Stranded Motorist', color: '#ef4444', icon: MapPin },
+  WARMING_CENTER: { label: 'Warming Center', color: '#1F754C', icon: Flame },
+  ROAD_ICE: { label: 'Black Ice / Closure', color: '#8333AD', icon: ShieldAlert },
+  POWER_LINE: { label: 'Power Outage / Wire', color: '#C97A00', icon: ZapOff },
+  STRANDED: { label: 'Stranded Motorist', color: '#EE431B', icon: MapPin },
 };
 
 export default function TacticalSectorBoard({ locationName, telemetry, incidents, onAddIncident, onToggleStatus }) {
